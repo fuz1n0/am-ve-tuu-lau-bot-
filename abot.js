@@ -1,6 +1,7 @@
 require('dotenv').config();
 const { Client, GatewayIntentBits, PermissionsBitField } = require('discord.js');
 const express = require('express');
+const { handleArtistSetup } = require('./artistRoles');
 
 // 🛑 1. TRẠM GÁC RENDER
 const app = express();
@@ -38,7 +39,9 @@ const vanTe = [
 ];
 
 client.on('messageCreate', async (message) => {
-    if (!message.content.startsWith(PREFIX) || message.author.bot) return;
+    if (message.author.bot) return;
+    if (await handleArtistSetup(message)) return;
+    if (!message.content.startsWith(PREFIX)) return;
 
     // 🛑 KIỂM TRA LÃNH ĐỊA (ĐÃ LẮP THÊM MÁY ÉP CUNG)
     if (message.channel.parentId !== CATEGORY_TIEU_DAO_ID) {
