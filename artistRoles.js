@@ -27,7 +27,7 @@ for(const [rank,head,color] of [[3,'┈ 上 ︲ Thượng Phẩm ┈','#C9B68D']
 const busy=new Set(),pending=new Set();
 const reason='TLQ: Lão Bản xác nhận đồng bộ Nghệ Nhân';
 const flags=PermissionsBitField.Flags;
-const sensitive=['Administrator','ManageRoles','ManageGuild','ManageChannels','ManageWebhooks','KickMembers','BanMembers','ModerateMembers','ManageMessages','MentionEveryone'].map(k=>flags[k]).filter(v=>v!==undefined);
+const sensitive=['Administrator','ManageRoles','ManageGuild','ManageChannels','ManageWebhooks','KickMembers','BanMembers','ModerateMembers','ManageMessages'].map(k=>flags[k]).filter(v=>v!==undefined);
 const safeText=s=>String(s).replace(/[\r\n]/g,' ').replace(/[@\x60]/g,'').slice(0,100);
 const allowedMentions={parse:[],repliedUser:false};
 const sorted=roles=>[...roles.values()].sort((a,b)=>b.comparePositionTo(a));
